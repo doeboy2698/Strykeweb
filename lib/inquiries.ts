@@ -3,9 +3,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import type { InquiryInput, InquiryRecord } from "@/lib/inquiry-schema";
 
-export async function storeInquiry(
-  input: InquiryInput,
-): Promise<InquiryRecord> {
+export async function storeInquiry(input: InquiryInput): Promise<InquiryRecord> {
   const record: InquiryRecord = {
     id: randomUUID(),
     createdAt: new Date().toISOString(),

@@ -1,7 +1,5 @@
 "use client";
 
-import { useChat } from "@ai-sdk/react";
-import { DefaultChatTransport, type UIMessage } from "ai";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { barbershop } from "@/lib/barbershop";
 
@@ -12,13 +10,12 @@ type BookingDetails = {
   phone: string;
 };
 
-type ReceptionistMessage = UIMessage<
-  never,
-  {
-    booking: BookingDetails;
-    mode: { mode: "live" | "fallback" };
-  }
->;
+type ChatMessage = {
+  id: string;
+  role: "user" | "assistant";
+  text: string;
+  booking?: BookingDetails;
+};
 
 const chips = [
   { label: "Prices", text: "What are your prices?" },
@@ -26,48 +23,92 @@ const chips = [
   { label: "Hours", text: "What are your hours?" },
 ];
 
-function messageText(message: ReceptionistMessage) {
-  return message.parts
-    .filter((part) => part.type === "text")
-    .map((part) => part.text)
-    .join("");
+const chatStyles = `
+@keyframes receptionist-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes receptionist-dot {
+  0%, 80%, 100% { opacity: 0.35; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+.receptionist-panel { animation: receptionist-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.receptionist-dot { animation: receptionist-dot 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .receptionist-panel, .receptionist-dot { animation: none !important; }
+}
+`;
+
+function newId() {
+  return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
-function bookingFromMessage(message: ReceptionistMessage): BookingDetails | null {
-  for (const part of message.parts) {
-    if (part.type === "data-booking") {
-      return part.data;
-    }
-    if (
-      part.type === "tool-confirmBooking" &&
-      "output" in part &&
-      part.output &&
-      typeof part.output === "object"
-    ) {
-      const output = part.output as BookingDetails;
-      if (output.name && output.service && output.when && output.phone) {
-        return output;
+async function readChatStream(
+  response: Response,
+  onText: (text: string) => void,
+  onBooking: (booking: BookingDetails) => void,
+) {
+  if (!response.body) {
+    throw new Error("The receptionist reply was empty.");
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let text = "";
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const chunks = buffer.split("\n\n");
+    buffer = chunks.pop() ?? "";
+
+    for (const chunk of chunks) {
+      const line = chunk
+        .split("\n")
+        .find((entry) => entry.startsWith("data:"));
+      if (!line) continue;
+      const payload = line.slice(5).trim();
+      if (!payload || payload === "[DONE]") continue;
+      const event = JSON.parse(payload) as {
+        type?: string;
+        delta?: string;
+        data?: BookingDetails;
+        output?: BookingDetails;
+      };
+      if (event.type === "text-delta" && event.delta) {
+        text += event.delta;
+        onText(text);
+      }
+      if (event.type === "data-booking" && event.data) {
+        onBooking(event.data);
+      }
+      if (
+        event.type === "tool-output-available" &&
+        event.output?.name &&
+        event.output.service &&
+        event.output.when &&
+        event.output.phone
+      ) {
+        onBooking(event.output);
       }
     }
   }
-  return null;
+
+  return text;
 }
 
 export function FreshCutzReceptionist() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const scroller = useRef<HTMLDivElement>(null);
-  const { messages, sendMessage, status } = useChat<ReceptionistMessage>({
-    transport: new DefaultChatTransport({
-      api: "/api/demo/barbershop/chat",
-    }),
-  });
 
-  const busy = status === "submitted" || status === "streaming";
   const booking = useMemo(() => {
     for (let index = messages.length - 1; index >= 0; index -= 1) {
-      const found = bookingFromMessage(messages[index]);
-      if (found) return found;
+      if (messages[index].booking) return messages[index].booking ?? null;
     }
     return null;
   }, [messages]);
@@ -79,20 +120,89 @@ export function FreshCutzReceptionist() {
     });
   }, [messages, busy, booking, open]);
 
-  function send(text: string) {
+  async function send(text: string) {
     const trimmed = text.trim();
     if (!trimmed || busy) return;
-    void sendMessage({ text: trimmed });
+
+    const userMessage: ChatMessage = {
+      id: newId(),
+      role: "user",
+      text: trimmed,
+    };
+    const assistantId = newId();
+    const nextMessages = [...messages, userMessage];
+    setMessages([
+      ...nextMessages,
+      { id: assistantId, role: "assistant", text: "" },
+    ]);
     setInput("");
+    setBusy(true);
+
+    try {
+      const response = await fetch("/api/demo/barbershop/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: nextMessages.map((message) => ({
+            id: message.id,
+            role: message.role,
+            parts: [{ type: "text", text: message.text }],
+          })),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("The receptionist could not reply just now.");
+      }
+
+      let bookingDetails: BookingDetails | undefined;
+      await readChatStream(
+        response,
+        (partial) => {
+          setMessages((current) =>
+            current.map((message) =>
+              message.id === assistantId
+                ? { ...message, text: partial }
+                : message,
+            ),
+          );
+        },
+        (details) => {
+          bookingDetails = details;
+        },
+      );
+
+      setMessages((current) =>
+        current.map((message) =>
+          message.id === assistantId
+            ? { ...message, booking: bookingDetails }
+            : message,
+        ),
+      );
+    } catch {
+      setMessages((current) =>
+        current.map((message) =>
+          message.id === assistantId
+            ? {
+                ...message,
+                text: "Sorry, I missed that. Try again, or call the shop.",
+              }
+            : message,
+        ),
+      );
+    } finally {
+      setBusy(false);
+    }
   }
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
-    send(input);
+    void send(input);
   }
 
   return (
     <>
+      <style>{chatStyles}</style>
       <button
         type="button"
         className="fixed right-4 bottom-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#c4a574] text-[#1a140f] shadow-lg"
@@ -133,7 +243,7 @@ export function FreshCutzReceptionist() {
                     key={chip.label}
                     type="button"
                     className="rounded-full border border-[#c4a574]/40 bg-[#c4a574]/10 px-3 py-1.5 text-xs font-semibold text-[#c4a574]"
-                    onClick={() => send(chip.text)}
+                    onClick={() => void send(chip.text)}
                   >
                     {chip.label}
                   </button>
@@ -142,8 +252,7 @@ export function FreshCutzReceptionist() {
             ) : null}
 
             {messages.map((message) => {
-              const text = messageText(message);
-              if (!text) return null;
+              if (!message.text) return null;
               const mine = message.role === "user";
               return (
                 <div
@@ -154,7 +263,7 @@ export function FreshCutzReceptionist() {
                       : "rounded-tl-md bg-white/8"
                   }`}
                 >
-                  {text}
+                  {message.text}
                 </div>
               );
             })}

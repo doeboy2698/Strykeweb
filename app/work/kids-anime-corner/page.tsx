@@ -4,7 +4,7 @@ import { KidsAnimeCornerDemo } from "@/components/demos/kids-anime-corner";
 export const metadata: Metadata = {
   title: "Kids' Anime Corner concept demo",
   description:
-    "Sample kids' entertainment website showcase by StrykeWeb. Concept demo, not a real business.",
+    "Sample kid-friendly anime showcase by StrykeWeb, with original heroes, age and vibe filters, a sidekick quiz, and an Adventure Club watchlist. Concept demo, not a real business.",
 };
 
 export default function KidsAnimeCornerPage() {

@@ -23,11 +23,7 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link className="hover:text-white" href="/demo/barbershop">
-                See an AI receptionist demo
-              </Link>
-            </li>
+            <li><Link className="hover:text-white" href="/demo/barbershop">See an AI receptionist demo</Link></li>
           </ul>
         </div>
         <div>
@@ -50,10 +46,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="container-nl flex flex-col gap-2 py-4 text-xs text-white/55 sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} StrykeWeb. All rights reserved.</p>
-          <p>
-            Sample projects on this site are concept demos, not live client
-            businesses.
-          </p>
+          <p>Sample projects on this site are concept demos, not live client businesses.</p>
         </div>
       </div>
     </footer>

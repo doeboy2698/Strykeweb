@@ -66,6 +66,7 @@ export function MeadowvaleCutsDemo() {
           </nav>
         </div>
       </header>
+
       <main id="main">
         <section className="mx-auto grid w-[min(1040px,calc(100%-1.5rem))] gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
           <div>
@@ -113,6 +114,7 @@ export function MeadowvaleCutsDemo() {
             </div>
           </div>
         </section>
+
         <section id="services" className="border-y border-white/10 bg-[#1c1712] py-12">
           <div className="mx-auto w-[min(1040px,calc(100%-1.5rem))]">
             <h2 className="font-serif text-3xl">Service menu</h2>
@@ -135,18 +137,19 @@ export function MeadowvaleCutsDemo() {
             </ul>
           </div>
         </section>
+
         <section id="hours" className="py-12">
           <div className="mx-auto grid w-[min(1040px,calc(100%-1.5rem))] gap-8 lg:grid-cols-2">
             <div>
               <h2 className="font-serif text-3xl">Hours</h2>
               <ul className="mt-6 space-y-3">
-                {hours.map(([label, value]) => (
+                {hours.map(([dayLabel, time]) => (
                   <li
-                    key={label}
+                    key={dayLabel}
                     className="flex justify-between border-b border-white/10 pb-3 text-sm"
                   >
-                    <span>{label}</span>
-                    <span className="text-[#d4b483]">{value}</span>
+                    <span>{dayLabel}</span>
+                    <span className="text-[#d4b483]">{time}</span>
                   </li>
                 ))}
               </ul>
@@ -164,6 +167,7 @@ export function MeadowvaleCutsDemo() {
             </div>
           </div>
         </section>
+
         <section id="book" className="border-t border-white/10 bg-[#1c1712] py-12">
           <div className="mx-auto w-[min(720px,calc(100%-1.5rem))]">
             <h2 className="font-serif text-3xl">Booking request preview</h2>
@@ -171,16 +175,17 @@ export function MeadowvaleCutsDemo() {
               This form is part of the concept demo. It shows the confirmation a
               client would see; it does not reserve a real appointment.
             </p>
+
             {sent ? (
-              <div className="mt-6 rounded-2xl border border-white/10 bg-[#221c16] p-5">
+              <div className="mt-6 rounded-3xl border border-[#d4b483]/40 bg-[#221c16] p-6">
                 <p className="text-sm text-[#d4b483]">Request noted</p>
                 <h3 className="mt-2 font-serif text-2xl">
-                  Thanks, {name}. We have your {selected.name.toLowerCase()}{" "}
-                  request for {day}.
+                  Thanks, {name}. We have your {selected.name.toLowerCase()} request
+                  for {day}.
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-[#f6efe4]/70">
-                  In a live shop site, this would notify the barber and confirm
-                  by text at {phone}. Sample price: {selected.price}.
+                  In a live shop site, this would notify the barber and confirm by
+                  text at {phone}. Sample price: {selected.price}.
                 </p>
                 <button
                   type="button"
@@ -223,19 +228,19 @@ export function MeadowvaleCutsDemo() {
                   Name
                   <input
                     className="rounded-xl border border-white/15 bg-[#16120e] px-3 py-3"
-                    required
-                    minLength={2}
                     value={name}
                     onChange={(event) => setName(event.target.value)}
+                    required
+                    minLength={2}
                   />
                 </label>
                 <label className="grid gap-1.5 text-sm">
                   Phone
                   <input
                     className="rounded-xl border border-white/15 bg-[#16120e] px-3 py-3"
-                    required
                     value={phone}
                     onChange={(event) => setPhone(event.target.value)}
+                    required
                   />
                 </label>
                 <button

@@ -7,48 +7,56 @@ const services = [
   {
     id: "drain",
     name: "Drain cleaning",
-    base: [149, 280] as const,
+    base: [149, 280],
     detail: "Kitchen, bath, or floor drain. Camera inspection if the clog returns.",
   },
   {
     id: "leak",
     name: "Leak repair",
-    base: [180, 420] as const,
+    base: [180, 420],
     detail: "Supply lines, shut-off valves, and visible pipe leaks.",
   },
   {
     id: "heater",
     name: "Water heater",
-    base: [220, 1650] as const,
+    base: [220, 1650],
     detail: "No hot water, tank flush, or replacement quote after diagnosis.",
   },
   {
     id: "furnace",
     name: "Furnace / heating",
-    base: [129, 390] as const,
+    base: [129, 390],
     detail: "No heat calls, thermostat issues, and seasonal tune-ups.",
   },
   {
     id: "ac",
     name: "Air conditioning",
-    base: [139, 410] as const,
+    base: [139, 410],
     detail: "Cooling not keeping up, frozen coil, or condensate leak.",
   },
 ];
 
-const areas = ["Brampton", "Mississauga", "Caledon", "Bolton", "Etobicoke", "Vaughan"];
+const areas = [
+  "Brampton",
+  "Mississauga",
+  "Caledon",
+  "Bolton",
+  "Etobicoke",
+  "Vaughan",
+];
 
 export function PeelProPlumbingDemo() {
-  const [serviceId, setServiceId] = useState("drain");
+  const [serviceId, setServiceId] = useState(services[0].id);
   const [property, setProperty] = useState("House");
   const [urgency, setUrgency] = useState("Today");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [sent, setSent] = useState(false);
 
-  const selected = services.find((item) => item.id === serviceId) ?? services[0];
+  const service = services.find((item) => item.id === serviceId) ?? services[0];
+
   const estimate = useMemo(() => {
-    let [low, high] = selected.base;
+    let [low, high] = service.base;
     if (property === "Condo") {
       low += 20;
       high += 40;
@@ -65,7 +73,7 @@ export function PeelProPlumbingDemo() {
       low -= 10;
     }
     return { low: Math.max(low, 99), high };
-  }, [property, selected.base, urgency]);
+  }, [property, service.base, urgency]);
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -86,6 +94,7 @@ export function PeelProPlumbingDemo() {
           </a>
         </div>
       </div>
+
       <header className="border-b border-[#d5deea] bg-white">
         <div className="mx-auto flex w-[min(1080px,calc(100%-1.5rem))] flex-wrap items-center justify-between gap-3 py-4">
           <div>
@@ -110,6 +119,7 @@ export function PeelProPlumbingDemo() {
           </nav>
         </div>
       </header>
+
       <main id="main">
         <section className="bg-[#0f2744] text-white">
           <div className="mx-auto grid w-[min(1080px,calc(100%-1.5rem))] gap-8 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:py-16">
@@ -151,6 +161,7 @@ export function PeelProPlumbingDemo() {
             </div>
           </div>
         </section>
+
         <section id="services" className="py-12">
           <div className="mx-auto w-[min(1080px,calc(100%-1.5rem))]">
             <h2 className="text-3xl font-bold">Services</h2>
@@ -161,14 +172,13 @@ export function PeelProPlumbingDemo() {
                   className="rounded-2xl border border-[#d5deea] bg-white p-5"
                 >
                   <h3 className="text-lg font-semibold">{item.name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#3d4c5f]">
-                    {item.detail}
-                  </p>
+                  <p className="mt-2 text-sm leading-6 text-[#3d4c5f]">{item.detail}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
+
         <section id="areas" className="border-y border-[#d5deea] bg-white py-12">
           <div className="mx-auto w-[min(1080px,calc(100%-1.5rem))]">
             <h2 className="text-3xl font-bold">Service areas</h2>
@@ -187,6 +197,7 @@ export function PeelProPlumbingDemo() {
             </ul>
           </div>
         </section>
+
         <section id="quote" className="py-12">
           <div className="mx-auto grid w-[min(1080px,calc(100%-1.5rem))] gap-8 lg:grid-cols-2">
             <div className="rounded-3xl border border-[#d5deea] bg-white p-6">
@@ -238,13 +249,14 @@ export function PeelProPlumbingDemo() {
               <div className="mt-6 rounded-2xl bg-[#0f2744] p-5 text-white">
                 <p className="text-sm text-[#f0b429]">Estimated range</p>
                 <p className="mt-1 text-3xl font-bold">
-                  ${estimate.low} – ${estimate.high}
+                  {`$${estimate.low.toLocaleString("en-CA")} – $${estimate.high.toLocaleString("en-CA")}`}
                 </p>
                 <p className="mt-2 text-sm text-white/75">
-                  {selected.name} · {property} · {urgency}
+                  {service.name} · {property} · {urgency}
                 </p>
               </div>
             </div>
+
             <div className="rounded-3xl border border-[#d5deea] bg-white p-6">
               <h2 className="text-3xl font-bold">Request a callback</h2>
               {sent ? (
@@ -252,7 +264,7 @@ export function PeelProPlumbingDemo() {
                   <p className="font-semibold">Thanks, {name}.</p>
                   <p className="mt-2 text-sm leading-6 text-[#3d4c5f]">
                     This concept demo recorded a sample callback request for{" "}
-                    {selected.name.toLowerCase()}. A live site would text the
+                    {service.name.toLowerCase()}. A live site would text the
                     dispatcher at {phone}.
                   </p>
                   <button
@@ -269,18 +281,18 @@ export function PeelProPlumbingDemo() {
                     Name
                     <input
                       className="rounded-xl border border-[#d5deea] px-3 py-3"
-                      required
                       value={name}
                       onChange={(event) => setName(event.target.value)}
+                      required
                     />
                   </label>
                   <label className="grid gap-1.5 text-sm font-medium">
                     Phone
                     <input
                       className="rounded-xl border border-[#d5deea] px-3 py-3"
-                      required
                       value={phone}
                       onChange={(event) => setPhone(event.target.value)}
+                      required
                     />
                   </label>
                   <button

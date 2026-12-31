@@ -23,45 +23,6 @@ const audiences = [
   },
 ];
 
-const previewCards = [
-  {
-    href: "/work/meadowvale-cuts",
-    wrap: "overflow-hidden rounded-2xl bg-[#1c1712] p-4 text-[#f4ead8]",
-    kicker: "text-[0.65rem] tracking-[0.16em] uppercase text-[#d4b483]",
-    kickerText: "Meadowvale · Mississauga",
-    title: "Cuts, fades, beard work.",
-    meta: "Walk-ins welcome · Book a chair",
-    metaClass: "mt-3 text-xs text-[#f4ead8]/70",
-  },
-  {
-    href: "/work/peel-pro-plumbing",
-    wrap: "overflow-hidden rounded-2xl bg-[#0f2744] p-4 text-white",
-    kicker: "text-[0.65rem] tracking-[0.16em] uppercase text-[#f0b429]",
-    kickerText: "24/7 emergency",
-    title: "Plumbing & heating, today.",
-    meta: "Brampton · Mississauga · Peel",
-    metaClass: "mt-3 text-xs text-white/70",
-  },
-  {
-    href: "/work/heartland-spice-kitchen",
-    wrap: "overflow-hidden rounded-2xl bg-[#5c1f1a] p-4 text-[#fff4e8]",
-    kicker: "text-[0.65rem] tracking-[0.16em] uppercase text-[#f0c36a]",
-    kickerText: "Heartland · Mississauga",
-    title: "Spice-forward plates, made tonight.",
-    meta: "Menu · Hours · Catering",
-    metaClass: "mt-3 text-xs text-[#fff4e8]/70",
-  },
-  {
-    href: "/work/kids-anime-corner",
-    wrap: "overflow-hidden rounded-2xl bg-gradient-to-br from-[#5b3df5] via-[#ff4d8d] to-[#ffb703] p-4 text-white",
-    kicker: "text-[0.65rem] tracking-[0.16em] uppercase text-[#fff3b0]",
-    kickerText: "Kid-safe · Ages 5–10",
-    title: "Kids' Anime Corner ★",
-    meta: "Heroes · Sidekick quiz · Adventure Club",
-    metaClass: "mt-3 text-xs text-white/80",
-  },
-];
-
 export default function HomePage() {
   return (
     <>
@@ -76,10 +37,10 @@ export default function HomePage() {
                 businesses.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-8 text-slate">
-                StrykeWeb builds clear, trustworthy sites for trades, barbershops,
-                salons, clinics, and local restaurants. Your customers should be
-                able to find your hours, services, and phone number in a few
-                seconds — on the phone already in their hand.
+                StrykeWeb builds clear, trustworthy sites for trades,
+                barbershops, salons, clinics, and local restaurants. Your customers
+                should be able to find your hours, services, and phone number in a
+                few seconds — on the phone already in their hand.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a className="btn btn-primary" href="#inquiry">
@@ -93,77 +54,23 @@ export default function HomePage() {
                 Or get a quote directly:{" "}
                 <a className="font-semibold text-navy" href="#inquiry">
                   Get a Quote
-                </a>{" "}
-                ·{" "}
+                </a>
+                {" · "}
                 <a className="font-semibold text-navy" href={`tel:${site.phoneTel}`}>
                   {site.phoneDisplay}
                 </a>
               </p>
             </div>
-            <div className="relative mx-auto w-full max-w-md">
-              <div className="absolute -inset-4 rounded-[2rem] bg-emerald/10 blur-2xl"></div>
-              <div className="relative overflow-hidden rounded-[2rem] border border-line bg-navy p-4 shadow-xl">
-                <div className="rounded-[1.4rem] bg-paper p-4">
-                  <div className="flex items-center justify-between text-xs text-muted">
-                    <span>strykeweb preview</span>
-                    <span>Mississauga</span>
-                  </div>
-                  <div className="mt-4 rounded-2xl bg-navy px-4 py-5 text-white">
-                    <p className="text-xs tracking-wide text-emerald-soft uppercase">
-                      Local shop site
-                    </p>
-                    <p className="mt-2 font-serif text-2xl leading-tight">
-                      Hours, prices, and a call button on the first screen.
-                    </p>
-                    <div className="mt-4 flex gap-2">
-                      <span className="rounded-full bg-emerald px-3 py-1 text-xs font-semibold">
-                        Call now
-                      </span>
-                      <span className="rounded-full bg-white/10 px-3 py-1 text-xs">
-                        Book
-                      </span>
-                    </div>
-                  </div>
-                  <div className="mt-3 grid grid-cols-2 gap-3">
-                    <div className="rounded-2xl border border-line bg-card p-3">
-                      <p className="text-xs text-muted">Load target</p>
-                      <p className="mt-1 font-semibold text-navy">Under 2 seconds</p>
-                    </div>
-                    <div className="rounded-2xl border border-line bg-card p-3">
-                      <p className="text-xs text-muted">Built for</p>
-                      <p className="mt-1 font-semibold text-navy">Phone first</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+
+            <HeroPreview />
           </div>
         </section>
 
         <section className="border-b border-line bg-card">
           <div className="container-nl grid gap-6 py-8 sm:grid-cols-3">
-            <div>
-              <p className="text-xs font-bold tracking-[0.12em] text-emerald uppercase">
-                Founded locally
-              </p>
-              <p className="mt-1 font-semibold text-navy">By Doubra Jeibor</p>
-            </div>
-            <div>
-              <p className="text-xs font-bold tracking-[0.12em] text-emerald uppercase">
-                Service area
-              </p>
-              <p className="mt-1 font-semibold text-navy">
-                Mississauga, Brampton & the GTA
-              </p>
-            </div>
-            <div>
-              <p className="text-xs font-bold tracking-[0.12em] text-emerald uppercase">
-                Pricing
-              </p>
-              <p className="mt-1 font-semibold text-navy">
-                Flat CAD packages, written down
-              </p>
-            </div>
+            <TrustItem label="Founded locally" value={`By ${site.founder}`} />
+            <TrustItem label="Service area" value="Mississauga, Brampton & the GTA" />
+            <TrustItem label="Pricing" value="Flat CAD packages, written down" />
           </div>
         </section>
 
@@ -184,16 +91,6 @@ export default function HomePage() {
                 </article>
               ))}
             </div>
-            <p className="mt-6 text-sm text-slate">
-              Want to see a shop site that answers after hours?{" "}
-              <Link
-                className="font-semibold text-navy underline underline-offset-2"
-                href="/demo/barbershop"
-              >
-                See an AI receptionist demo
-              </Link>
-              .
-            </p>
           </div>
         </section>
 
@@ -211,43 +108,25 @@ export default function HomePage() {
               phone.
             </p>
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {demos.map((demo, index) => {
-                const preview = previewCards[index];
-                return (
-                  <Link
-                    key={demo.slug}
-                    href={demo.href}
-                    className="group rounded-3xl border border-white/10 bg-white/5 p-5 transition hover:bg-white/10"
-                  >
-                    <div className={preview.wrap}>
-                      <p className={preview.kicker}>{preview.kickerText}</p>
-                      <p className="mt-2 font-serif text-2xl">{preview.title}</p>
-                      <p className={preview.metaClass}>{preview.meta}</p>
-                    </div>
-                    <p className="mt-4 text-xs font-semibold tracking-wide text-emerald-soft uppercase">
-                      Concept demo · {demo.kind}
-                    </p>
-                    <h3 className="mt-2 text-xl font-semibold">{demo.name}</h3>
-                    <p className="mt-1 text-sm text-white/60">{demo.location}</p>
-                    <p className="mt-3 text-sm leading-6 text-white/75">
-                      {demo.summary}
-                    </p>
-                    <p className="mt-4 text-sm font-semibold text-white group-hover:underline">
-                      Open the live demo →
-                    </p>
-                  </Link>
-                );
-              })}
+              {demos.map((demo) => (
+                <Link
+                  key={demo.slug}
+                  href={demo.href}
+                  className="group rounded-3xl border border-white/10 bg-white/5 p-5 transition hover:bg-white/10"
+                >
+                  <DemoThumb slug={demo.slug} />
+                  <p className="mt-4 text-xs font-semibold tracking-wide text-emerald-soft uppercase">
+                    Concept demo · {demo.kind}
+                  </p>
+                  <h3 className="mt-2 text-xl font-semibold">{demo.name}</h3>
+                  <p className="mt-1 text-sm text-white/60">{demo.location}</p>
+                  <p className="mt-3 text-sm leading-6 text-white/75">{demo.summary}</p>
+                  <p className="mt-4 text-sm font-semibold text-white group-hover:underline">
+                    Open the live demo →
+                  </p>
+                </Link>
+              ))}
             </div>
-            <p className="mt-8 text-sm text-white/75">
-              New: a fictional Brampton barbershop with a chat receptionist.{" "}
-              <Link
-                className="font-semibold text-white underline underline-offset-2"
-                href="/demo/barbershop"
-              >
-                See an AI receptionist demo
-              </Link>
-            </p>
           </div>
         </section>
 
@@ -262,62 +141,41 @@ export default function HomePage() {
               price before any work begins.
             </p>
             <div className="mt-10 grid gap-5 lg:grid-cols-3">
-              <article className="flex flex-col rounded-3xl border p-6 border-emerald bg-navy text-white">
-                <p className="text-xs font-bold tracking-[0.12em] text-emerald-soft uppercase">
-                  First 3 clients offer
-                </p>
-                <h3 className="mt-3 text-xl font-semibold">Launch Starter</h3>
-                <p className="mt-4 font-serif text-4xl">
-                  $500{" "}
-                  <span className="text-base font-sans text-white/70">CAD flat</span>
-                </p>
-                <ul className="mt-6 space-y-2 text-sm leading-6 text-white/80">
-                  <li>• 1–3 page mobile-friendly site</li>
-                  <li>• Contact or booking form</li>
-                  <li>• Google Maps setup</li>
-                  <li>• 7-day turnaround</li>
-                </ul>
-                <a className="btn mt-8 btn-light" href="#inquiry">
-                  Get a Quote
-                </a>
-              </article>
-              <article className="flex flex-col rounded-3xl border p-6 border-line bg-card text-navy">
-                <p className="text-xs font-bold tracking-[0.12em] text-emerald uppercase">
-                  Package
-                </p>
-                <h3 className="mt-3 text-xl font-semibold">Standard Business Site</h3>
-                <p className="mt-4 font-serif text-4xl">
-                  $1,200 <span className="text-base font-sans text-muted">CAD</span>
-                </p>
-                <ul className="mt-6 space-y-2 text-sm leading-6 text-slate">
-                  <li>• Up to 5 pages</li>
-                  <li>• SEO basics and speed optimization</li>
-                  <li>• Contact and quote forms</li>
-                  <li>• 2 revision rounds</li>
-                </ul>
-                <a className="btn mt-8 btn-primary" href="#inquiry">
-                  Get a Quote
-                </a>
-              </article>
-              <article className="flex flex-col rounded-3xl border p-6 border-line bg-card text-navy">
-                <p className="text-xs font-bold tracking-[0.12em] text-emerald uppercase">
-                  Package
-                </p>
-                <h3 className="mt-3 text-xl font-semibold">Monthly Care Plan</h3>
-                <p className="mt-4 font-serif text-4xl">
-                  $99{" "}
-                  <span className="text-base font-sans text-muted">per month</span>
-                </p>
-                <ul className="mt-6 space-y-2 text-sm leading-6 text-slate">
-                  <li>• Hosting help</li>
-                  <li>• Backups</li>
-                  <li>• Text and photo updates</li>
-                  <li>• Priority support</li>
-                </ul>
-                <a className="btn mt-8 btn-primary" href="#inquiry">
-                  Get a Quote
-                </a>
-              </article>
+              <PriceCard
+                name="Launch Starter"
+                badge="First 3 clients offer"
+                price="$500"
+                cadence="CAD flat"
+                featured
+                points={[
+                  "1–3 page mobile-friendly site",
+                  "Contact or booking form",
+                  "Google Maps setup",
+                  "7-day turnaround",
+                ]}
+              />
+              <PriceCard
+                name="Standard Business Site"
+                price="$1,200"
+                cadence="CAD"
+                points={[
+                  "Up to 5 pages",
+                  "SEO basics and speed optimization",
+                  "Contact and quote forms",
+                  "2 revision rounds",
+                ]}
+              />
+              <PriceCard
+                name="Monthly Care Plan"
+                price="$99"
+                cadence="per month"
+                points={[
+                  "Hosting help",
+                  "Backups",
+                  "Text and photo updates",
+                  "Priority support",
+                ]}
+              />
             </div>
           </div>
         </section>
@@ -329,36 +187,21 @@ export default function HomePage() {
               Three steps from first call to launch.
             </h2>
             <ol className="mt-10 grid gap-5 md:grid-cols-3">
-              <li className="rounded-3xl border border-line bg-paper p-6">
-                <p className="font-serif text-3xl text-emerald">1</p>
-                <h3 className="mt-3 text-lg font-semibold text-navy">
-                  Quick 10-minute chat or site audit
-                </h3>
-                <p className="mt-2 leading-7 text-slate">
-                  Tell me about the business, what the current site is missing,
-                  and what a good week of calls or bookings looks like.
-                </p>
-              </li>
-              <li className="rounded-3xl border border-line bg-paper p-6">
-                <p className="font-serif text-3xl text-emerald">2</p>
-                <h3 className="mt-3 text-lg font-semibold text-navy">
-                  Preview your live mockup in days
-                </h3>
-                <p className="mt-2 leading-7 text-slate">
-                  You get a clickable preview before launch. A 50% deposit starts
-                  the work.
-                </p>
-              </li>
-              <li className="rounded-3xl border border-line bg-paper p-6">
-                <p className="font-serif text-3xl text-emerald">3</p>
-                <h3 className="mt-3 text-lg font-semibold text-navy">
-                  Launch and handoff
-                </h3>
-                <p className="mt-2 leading-7 text-slate">
-                  The remaining 50% is due on delivery. You get the live site, a
-                  short walkthrough, and a clear way to request updates.
-                </p>
-              </li>
+              <Step
+                n="1"
+                title="Quick 10-minute chat or site audit"
+                copy="Tell me about the business, what the current site is missing, and what a good week of calls or bookings looks like."
+              />
+              <Step
+                n="2"
+                title="Preview your live mockup in days"
+                copy="You get a clickable preview before launch. A 50% deposit starts the work."
+              />
+              <Step
+                n="3"
+                title="Launch and handoff"
+                copy="The remaining 50% is due on delivery. You get the live site, a short walkthrough, and a clear way to request updates."
+              />
             </ol>
           </div>
         </section>
@@ -371,10 +214,10 @@ export default function HomePage() {
                 A local web studio, not a distant ticket queue.
               </h2>
               <p className="mt-4 leading-7 text-slate">
-                StrykeWeb is founded by {site.founder} and based in Mississauga
-                and Brampton. The work is practical: a site that looks sharp,
-                loads quickly, and makes it easy for a customer to call, book, or
-                visit.
+                StrykeWeb is founded by {site.founder} and based in
+                Mississauga and Brampton. The work is practical: a site that looks
+                sharp, loads quickly, and makes it easy for a customer to call,
+                book, or visit.
               </p>
               <p className="mt-4 leading-7 text-slate">
                 If your current website is slow, hard to read on a phone, or
@@ -387,19 +230,13 @@ export default function HomePage() {
               <ul className="mt-4 space-y-3 text-slate">
                 <li>
                   Email:{" "}
-                  <a
-                    className="font-semibold text-navy underline"
-                    href={`mailto:${site.email}`}
-                  >
+                  <a className="font-semibold text-navy underline" href={`mailto:${site.email}`}>
                     {site.email}
                   </a>
                 </li>
                 <li>
                   Phone:{" "}
-                  <a
-                    className="font-semibold text-navy underline"
-                    href={`tel:${site.phoneTel}`}
-                  >
+                  <a className="font-semibold text-navy underline" href={`tel:${site.phoneTel}`}>
                     {site.phoneDisplay}
                   </a>
                 </li>
@@ -443,5 +280,170 @@ export default function HomePage() {
       </main>
       <SiteFooter />
     </>
+  );
+}
+
+function TrustItem({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <p className="text-xs font-bold tracking-[0.12em] text-emerald uppercase">
+        {label}
+      </p>
+      <p className="mt-1 font-semibold text-navy">{value}</p>
+    </div>
+  );
+}
+
+function PriceCard({
+  name,
+  badge,
+  price,
+  cadence,
+  points,
+  featured = false,
+}: {
+  name: string;
+  badge?: string;
+  price: string;
+  cadence: string;
+  points: string[];
+  featured?: boolean;
+}) {
+  return (
+    <article
+      className={`flex flex-col rounded-3xl border p-6 ${
+        featured
+          ? "border-emerald bg-navy text-white"
+          : "border-line bg-card text-navy"
+      }`}
+    >
+      {badge ? (
+        <p className="text-xs font-bold tracking-[0.12em] text-emerald-soft uppercase">
+          {badge}
+        </p>
+      ) : (
+        <p className="text-xs font-bold tracking-[0.12em] text-emerald uppercase">
+          Package
+        </p>
+      )}
+      <h3 className="mt-3 text-xl font-semibold">{name}</h3>
+      <p className="mt-4 font-serif text-4xl">
+        {price}{" "}
+        <span className={`text-base font-sans ${featured ? "text-white/70" : "text-muted"}`}>
+          {cadence}
+        </span>
+      </p>
+      <ul className={`mt-6 space-y-2 text-sm leading-6 ${featured ? "text-white/80" : "text-slate"}`}>
+        {points.map((point) => (
+          <li key={point}>• {point}</li>
+        ))}
+      </ul>
+      <a
+        className={`btn mt-8 ${featured ? "btn-light" : "btn-primary"}`}
+        href="#inquiry"
+      >
+        Get a Quote
+      </a>
+    </article>
+  );
+}
+
+function Step({ n, title, copy }: { n: string; title: string; copy: string }) {
+  return (
+    <li className="rounded-3xl border border-line bg-paper p-6">
+      <p className="font-serif text-3xl text-emerald">{n}</p>
+      <h3 className="mt-3 text-lg font-semibold text-navy">{title}</h3>
+      <p className="mt-2 leading-7 text-slate">{copy}</p>
+    </li>
+  );
+}
+
+function HeroPreview() {
+  return (
+    <div className="relative mx-auto w-full max-w-md">
+      <div className="absolute -inset-4 rounded-[2rem] bg-emerald/10 blur-2xl" />
+      <div className="relative overflow-hidden rounded-[2rem] border border-line bg-navy p-4 shadow-xl">
+        <div className="rounded-[1.4rem] bg-paper p-4">
+          <div className="flex items-center justify-between text-xs text-muted">
+            <span>strykeweb preview</span>
+            <span>Mississauga</span>
+          </div>
+          <div className="mt-4 rounded-2xl bg-navy px-4 py-5 text-white">
+            <p className="text-xs tracking-wide text-emerald-soft uppercase">
+              Local shop site
+            </p>
+            <p className="mt-2 font-serif text-2xl leading-tight">
+              Hours, prices, and a call button on the first screen.
+            </p>
+            <div className="mt-4 flex gap-2">
+              <span className="rounded-full bg-emerald px-3 py-1 text-xs font-semibold">
+                Call now
+              </span>
+              <span className="rounded-full bg-white/10 px-3 py-1 text-xs">
+                Book
+              </span>
+            </div>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            <div className="rounded-2xl border border-line bg-card p-3">
+              <p className="text-xs text-muted">Load target</p>
+              <p className="mt-1 font-semibold text-navy">Under 2 seconds</p>
+            </div>
+            <div className="rounded-2xl border border-line bg-card p-3">
+              <p className="text-xs text-muted">Built for</p>
+              <p className="mt-1 font-semibold text-navy">Phone first</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DemoThumb({ slug }: { slug: string }) {
+  if (slug === "meadowvale-cuts") {
+    return (
+      <div className="overflow-hidden rounded-2xl bg-[#1c1712] p-4 text-[#f4ead8]">
+        <p className="text-[0.65rem] tracking-[0.16em] uppercase text-[#d4b483]">
+          Meadowvale · Mississauga
+        </p>
+        <p className="mt-2 font-serif text-2xl">Cuts, fades, beard work.</p>
+        <p className="mt-3 text-xs text-[#f4ead8]/70">Walk-ins welcome · Book a chair</p>
+      </div>
+    );
+  }
+
+  if (slug === "peel-pro-plumbing") {
+    return (
+      <div className="overflow-hidden rounded-2xl bg-[#0f2744] p-4 text-white">
+        <p className="text-[0.65rem] tracking-[0.16em] uppercase text-[#f0b429]">
+          24/7 emergency
+        </p>
+        <p className="mt-2 font-serif text-2xl">Plumbing & heating, today.</p>
+        <p className="mt-3 text-xs text-white/70">Brampton · Mississauga · Peel</p>
+      </div>
+    );
+  }
+
+  if (slug === "kids-anime-corner") {
+    return (
+      <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#5b3df5] via-[#ff4d8d] to-[#ffb703] p-4 text-white">
+        <p className="text-[0.65rem] tracking-[0.16em] uppercase text-[#fff3b0]">
+          Kid-safe · Ages 5–10
+        </p>
+        <p className="mt-2 font-serif text-2xl">Kids&apos; Anime Corner ★</p>
+        <p className="mt-3 text-xs text-white/80">Heroes · Sidekick quiz · Adventure Club</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="overflow-hidden rounded-2xl bg-[#5c1f1a] p-4 text-[#fff4e8]">
+      <p className="text-[0.65rem] tracking-[0.16em] uppercase text-[#f0c36a]">
+        Heartland · Mississauga
+      </p>
+      <p className="mt-2 font-serif text-2xl">Spice-forward plates, made tonight.</p>
+      <p className="mt-3 text-xs text-[#fff4e8]/70">Menu · Hours · Catering</p>
+    </div>
   );
 }

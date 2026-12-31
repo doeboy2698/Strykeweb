@@ -34,11 +34,7 @@ export async function POST(request: Request) {
   const errors = validateInquiry(input);
   if (Object.keys(errors).length > 0) {
     return NextResponse.json(
-      {
-        ok: false,
-        message: "Please fix the highlighted fields.",
-        errors,
-      },
+      { ok: false, message: "Please fix the highlighted fields.", errors },
       { status: 400 },
     );
   }

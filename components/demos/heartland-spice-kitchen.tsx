@@ -57,6 +57,8 @@ const menu = {
   ],
 } as const;
 
+type Category = keyof typeof menu;
+
 const hours = [
   ["Monday", "Closed"],
   ["Tuesday – Thursday", "11:30 a.m. – 9:30 p.m."],
@@ -64,17 +66,16 @@ const hours = [
   ["Sunday", "12:00 p.m. – 9:00 p.m."],
 ];
 
-type MenuTab = keyof typeof menu;
-
 export function HeartlandSpiceKitchenDemo() {
-  const [tab, setTab] = useState<MenuTab>("Plates");
+  const [category, setCategory] = useState<Category>("Plates");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [guests, setGuests] = useState("20");
   const [date, setDate] = useState("");
   const [notes, setNotes] = useState("");
   const [sent, setSent] = useState(false);
-  const items = useMemo(() => menu[tab], [tab]);
+
+  const items = useMemo(() => menu[category], [category]);
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -112,6 +113,7 @@ export function HeartlandSpiceKitchenDemo() {
           </nav>
         </div>
       </header>
+
       <main id="main">
         <section className="bg-[#5c1f1a] text-[#fff4e8]">
           <div className="mx-auto grid w-[min(1080px,calc(100%-1.5rem))] gap-8 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:py-16">
@@ -123,9 +125,8 @@ export function HeartlandSpiceKitchenDemo() {
                 Spice-forward plates for weeknights, weekends, and office trays.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-8 text-[#fff4e8]/80">
-                A sample Mississauga restaurant site with the menu up front,
-                hours that are easy to scan, a map, and a catering form for
-                group orders.
+                A sample Mississauga restaurant site with the menu up front, hours
+                that are easy to scan, a map, and a catering form for group orders.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
@@ -146,28 +147,28 @@ export function HeartlandSpiceKitchenDemo() {
               <p className="text-sm text-[#f0c36a]">Tonight</p>
               <p className="mt-2 font-serif text-3xl">Kitchen open until 9:30</p>
               <p className="mt-3 text-sm leading-6 text-[#fff4e8]/75">
-                Dine-in, pickup, and catering trays. Sample phone: (905)
-                555-0164.
+                Dine-in, pickup, and catering trays. Sample phone: (905) 555-0164.
               </p>
             </div>
           </div>
         </section>
+
         <section id="menu" className="py-12">
           <div className="mx-auto w-[min(1080px,calc(100%-1.5rem))]">
             <h2 className="font-serif text-3xl">Menu highlights</h2>
             <div className="mt-5 flex flex-wrap gap-2">
-              {(Object.keys(menu) as MenuTab[]).map((key) => (
+              {(Object.keys(menu) as Category[]).map((item) => (
                 <button
-                  key={key}
+                  key={item}
                   type="button"
+                  onClick={() => setCategory(item)}
                   className={`rounded-full px-4 py-2 text-sm font-semibold ${
-                    tab === key
+                    category === item
                       ? "bg-[#9a4b2f] text-white"
                       : "bg-white text-[#3b1d16] ring-1 ring-[#ead7c4]"
                   }`}
-                  onClick={() => setTab(key)}
                 >
-                  {key}
+                  {item}
                 </button>
               ))}
             </div>
@@ -181,26 +182,25 @@ export function HeartlandSpiceKitchenDemo() {
                     <h3 className="font-semibold">{item.name}</h3>
                     <p className="font-serif text-xl text-[#9a4b2f]">{item.price}</p>
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-[#6b463c]">
-                    {item.detail}
-                  </p>
+                  <p className="mt-2 text-sm leading-6 text-[#6b463c]">{item.detail}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
+
         <section id="hours" className="border-y border-[#ead7c4] bg-white py-12">
           <div className="mx-auto grid w-[min(1080px,calc(100%-1.5rem))] gap-8 lg:grid-cols-2">
             <div>
               <h2 className="font-serif text-3xl">Hours</h2>
               <ul className="mt-6 space-y-3">
-                {hours.map(([label, value]) => (
+                {hours.map(([day, time]) => (
                   <li
-                    key={label}
+                    key={day}
                     className="flex justify-between border-b border-[#ead7c4] pb-3 text-sm"
                   >
-                    <span>{label}</span>
-                    <span className="font-medium text-[#9a4b2f]">{value}</span>
+                    <span>{day}</span>
+                    <span className="font-medium text-[#9a4b2f]">{time}</span>
                   </li>
                 ))}
               </ul>
@@ -208,8 +208,8 @@ export function HeartlandSpiceKitchenDemo() {
             <div id="visit">
               <h2 className="font-serif text-3xl">Find us</h2>
               <p className="mt-3 leading-7 text-[#6b463c]">
-                Sample location for this concept demo, near Heartland Town
-                Centre in Mississauga. Free plaza parking after 5 p.m.
+                Sample location for this concept demo, near Heartland Town Centre
+                in Mississauga. Free plaza parking after 5 p.m.
               </p>
               <p className="mt-3 text-sm font-semibold">
                 5955 Latimer Drive, Unit 12, Mississauga, ON
@@ -226,6 +226,7 @@ export function HeartlandSpiceKitchenDemo() {
             </div>
           </div>
         </section>
+
         <section id="catering" className="py-12">
           <div className="mx-auto w-[min(720px,calc(100%-1.5rem))]">
             <h2 className="font-serif text-3xl">Catering inquiry</h2>
@@ -234,15 +235,15 @@ export function HeartlandSpiceKitchenDemo() {
               shows a confirmation state and does not place a real order.
             </p>
             {sent ? (
-              <div className="mt-6 rounded-2xl border border-[#ead7c4] bg-white p-5">
+              <div className="mt-6 rounded-3xl border border-[#ead7c4] bg-white p-6">
                 <p className="text-sm font-semibold text-[#9a4b2f]">Inquiry noted</p>
                 <h3 className="mt-2 font-serif text-2xl">
-                  Thanks, {name}. We have the catering request for {guests}{" "}
-                  guests on {date}.
+                  Thanks, {name}. We have the catering request for {guests} guests
+                  on {date}.
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-[#6b463c]">
-                  A live restaurant site would email the kitchen and follow up
-                  at {email}.
+                  A live restaurant site would email the kitchen and follow up at{" "}
+                  {email}.
                 </p>
                 <button
                   type="button"
@@ -258,9 +259,9 @@ export function HeartlandSpiceKitchenDemo() {
                   Name
                   <input
                     className="rounded-xl border border-[#ead7c4] bg-white px-3 py-3"
-                    required
                     value={name}
                     onChange={(event) => setName(event.target.value)}
+                    required
                   />
                 </label>
                 <label className="grid gap-1.5 text-sm font-medium">
@@ -268,9 +269,9 @@ export function HeartlandSpiceKitchenDemo() {
                   <input
                     type="email"
                     className="rounded-xl border border-[#ead7c4] bg-white px-3 py-3"
-                    required
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
+                    required
                   />
                 </label>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -287,9 +288,9 @@ export function HeartlandSpiceKitchenDemo() {
                     <input
                       type="date"
                       className="rounded-xl border border-[#ead7c4] bg-white px-3 py-3"
-                      required
                       value={date}
                       onChange={(event) => setDate(event.target.value)}
+                      required
                     />
                   </label>
                 </div>
@@ -297,9 +298,9 @@ export function HeartlandSpiceKitchenDemo() {
                   Notes
                   <textarea
                     className="min-h-28 rounded-xl border border-[#ead7c4] bg-white px-3 py-3"
-                    placeholder="Vegetarian trays, pickup time, spice level…"
                     value={notes}
                     onChange={(event) => setNotes(event.target.value)}
+                    placeholder="Vegetarian trays, pickup time, spice level…"
                   />
                 </label>
                 <button

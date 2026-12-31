@@ -26,28 +26,10 @@ export type InquiryRecord = InquiryInput & {
 export type FieldErrors = Partial<Record<keyof InquiryInput, string>>;
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const phonePattern = /^\+?[\d\s().-]{10,20}$/;
+const phonePattern = /^[+]?[\d\s().-]{10,20}$/;
 
 function digitsOnly(value: string) {
   return value.replace(/\D/g, "");
-}
-
-export function normalizeInquiry(
-  body: Record<string, unknown>,
-): InquiryInput {
-  const read = (key: string) =>
-    typeof body[key] === "string" ? body[key].trim() : "";
-
-  return {
-    businessName: read("businessName"),
-    ownerName: read("ownerName"),
-    email: read("email"),
-    phone: read("phone"),
-    currentWebsite: read("currentWebsite"),
-    needs: read("needs"),
-    timeline: read("timeline"),
-    company: read("company"),
-  };
 }
 
 export function validateInquiry(input: InquiryInput): FieldErrors {
@@ -85,4 +67,20 @@ export function validateInquiry(input: InquiryInput): FieldErrors {
   }
 
   return errors;
+}
+
+export function normalizeInquiry(raw: Record<string, unknown>): InquiryInput {
+  const read = (key: string) =>
+    typeof raw[key] === "string" ? raw[key].trim() : "";
+
+  return {
+    businessName: read("businessName"),
+    ownerName: read("ownerName"),
+    email: read("email").toLowerCase(),
+    phone: read("phone"),
+    currentWebsite: read("currentWebsite"),
+    needs: read("needs"),
+    timeline: read("timeline"),
+    company: read("company"),
+  };
 }
